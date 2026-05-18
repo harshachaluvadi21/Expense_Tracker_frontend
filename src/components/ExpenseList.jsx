@@ -9,6 +9,10 @@ const CATEGORY_COLORS = {
   Shopping: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
   Utilities: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   Entertainment: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Health: 'bg-red-500/10 text-red-400 border-red-500/20',
+  Housing: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+  Education: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
+  Subscription: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
   Others: 'bg-gray-500/10 text-gray-400 border-gray-500/20'
 };
 
@@ -80,7 +84,7 @@ export default function ExpenseList({ expenses, onExpenseUpdated }) {
           <Filter size={16} className="text-purple-400" /> Filter by Category:
         </div>
         <div className="flex flex-wrap gap-2">
-          {['All', 'Food', 'Travel', 'Shopping', 'Utilities', 'Entertainment', 'Others'].map(cat => (
+          {['All', 'Food', 'Travel', 'Shopping', 'Utilities', 'Entertainment', 'Health', 'Housing', 'Education', 'Subscription', 'Others'].map(cat => (
             <button
               key={cat}
               onClick={() => setFilterCategory(cat)}
@@ -118,6 +122,10 @@ export default function ExpenseList({ expenses, onExpenseUpdated }) {
                         <option value="Shopping">Shopping</option>
                         <option value="Utilities">Utilities</option>
                         <option value="Entertainment">Entertainment</option>
+                        <option value="Health">Health</option>
+                        <option value="Housing">Housing</option>
+                        <option value="Education">Education</option>
+                        <option value="Subscription">Subscription</option>
                         <option value="Others">Others</option>
                       </select>
                     ) : (

@@ -254,6 +254,10 @@ export default function ExpenseForm({ onExpenseAdded }) {
                 <option value="Shopping">Shopping</option>
                 <option value="Utilities">Utilities</option>
                 <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Housing">Housing</option>
+                <option value="Education">Education</option>
+                <option value="Subscription">Subscription</option>
                 <option value="Others">Others</option>
               </select>
             </div>

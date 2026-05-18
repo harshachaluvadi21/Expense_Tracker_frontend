@@ -15,12 +15,16 @@ import {
 import { Sparkles, DollarSign, Calendar, PieChartIcon, TrendingUp } from 'lucide-react';
 
 const COLORS = {
-  Food: '#ec4899',       // Pink
-  Travel: '#3b82f6',     // Blue
-  Shopping: '#8b5cf6',   // Purple
-  Utilities: '#f59e0b',  // Amber
+  Food: '#ec4899',          // Pink
+  Travel: '#3b82f6',        // Blue
+  Shopping: '#8b5cf6',      // Purple
+  Utilities: '#f59e0b',     // Amber
   Entertainment: '#10b981', // Emerald
-  Others: '#6b7280'      // Gray
+  Health: '#ef4444',        // Red
+  Housing: '#06b6d4',       // Cyan
+  Education: '#14b8a6',     // Teal
+  Subscription: '#f43f5e',   // Rose
+  Others: '#6b7280'         // Gray
 };
 
 export default function Dashboard({ expenses, insights, insightsLoading, fetchInsights }) {
