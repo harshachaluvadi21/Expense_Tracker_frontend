@@ -15,6 +15,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
   const [imagePreview, setImagePreview] = useState(null);
   const [imageUrl, setImageUrl] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isOcrSuccessful, setIsOcrSuccessful] = useState(false);
   const fileInputRef = useRef(null);
 
   const handleChange = (e) => {
@@ -30,6 +31,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
       }
       setImageFile(file);
       setImagePreview(URL.createObjectURL(file));
+      setIsOcrSuccessful(false); // Reset on new upload
       // Auto-trigger OCR extraction
       handleOCRProcess(file);
     }
@@ -37,6 +39,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
 
   const handleOCRProcess = async (file) => {
     setIsProcessing(true);
+    setIsOcrSuccessful(false); // Reset before processing
     const data = new FormData();
     data.append('invoice', file);
 
@@ -60,6 +63,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
         });
 
         setImageUrl(response.imageUrl || null);
+        setIsOcrSuccessful(true); // Flag success!
 
         toast.success('Successfully extracted details via Gemini AI!', { id: toastId });
       } else {
@@ -97,6 +101,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
         setImageFile(null);
         setImagePreview(null);
         setImageUrl(null);
+        setIsOcrSuccessful(false); // Reset OCR state
         onExpenseAdded();
       } else {
         toast.error(response.message || 'Failed to save expense.', { id: toastId });
@@ -111,6 +116,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
     setImageFile(null);
     setImagePreview(null);
     setImageUrl(null);
+    setIsOcrSuccessful(false); // Reset OCR state
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -173,7 +179,7 @@ export default function ExpenseForm({ onExpenseAdded }) {
           )}
         </div>
 
-        {imagePreview && !isProcessing && (
+        {imagePreview && !isProcessing && isOcrSuccessful && (
           <div className="mt-6 p-4 rounded-xl bg-purple-500/5 border border-purple-500/10 flex items-start gap-3">
             <Check className="text-purple-400 shrink-0 mt-0.5" size={18} />
             <div>
